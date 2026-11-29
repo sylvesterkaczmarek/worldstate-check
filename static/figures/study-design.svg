@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 275" role="img">
+<title>Paired evaluation design</title>
+<desc>Six families of eleven episodes, four views, five methods and 1,320 decisions.</desc>
+<rect width="880" height="275" fill="white"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="440" y="26" font-size="20" fill="#1a1a1a" font-weight="600" text-anchor="middle">Paired evaluation design</text>
+<text x="30" y="65" font-size="17" fill="#1a1a1a" font-weight="600" text-anchor="start">Deployment</text>
+<rect x="30" y="82" width="122" height="58" rx="6" fill="#f1f3f5"/>
+<text x="91" y="104" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="middle">Square</text>
+<text x="91" y="125" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Development</text>
+<rect x="166" y="82" width="122" height="58" rx="6" fill="#edf5fc"/>
+<text x="227" y="104" font-size="15" fill="#0066cc" font-weight="600" text-anchor="middle">Double</text>
+<text x="227" y="125" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Held-out</text>
+<rect x="302" y="82" width="122" height="58" rx="6" fill="#edf5fc"/>
+<text x="363" y="104" font-size="15" fill="#0066cc" font-weight="600" text-anchor="middle">Increment</text>
+<text x="363" y="125" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Held-out</text>
+<text x="227" y="163" font-size="13" fill="#656565" font-weight="400" text-anchor="middle">11 constructed cases per family</text>
+<text x="470" y="65" font-size="17" fill="#1a1a1a" font-weight="600" text-anchor="start">Placement</text>
+<rect x="470" y="82" width="122" height="58" rx="6" fill="#f1f3f5"/>
+<text x="531" y="104" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="middle">Cube</text>
+<text x="531" y="125" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Development</text>
+<rect x="606" y="82" width="122" height="58" rx="6" fill="#edf5fc"/>
+<text x="667" y="104" font-size="15" fill="#0066cc" font-weight="600" text-anchor="middle">Cylinder</text>
+<text x="667" y="125" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Held-out</text>
+<rect x="742" y="82" width="122" height="58" rx="6" fill="#edf5fc"/>
+<text x="803" y="104" font-size="15" fill="#0066cc" font-weight="600" text-anchor="middle">Sphere</text>
+<text x="803" y="125" font-size="12" fill="#656565" font-weight="400" text-anchor="middle">Held-out</text>
+<text x="667" y="163" font-size="13" fill="#656565" font-weight="400" text-anchor="middle">11 constructed cases per family</text>
+<line x1="440" y1="62" x2="440" y2="169" stroke="#dbe1e7" stroke-width="1" stroke-dasharray="5 5"/>
+<text x="118" y="220" font-size="28" fill="#0066cc" font-weight="600" text-anchor="middle">66</text>
+<text x="118" y="244" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">Episodes</text>
+<text x="333" y="220" font-size="28" fill="#0066cc" font-weight="600" text-anchor="middle">4</text>
+<text x="333" y="244" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">Evidence views</text>
+<text x="548" y="220" font-size="28" fill="#0066cc" font-weight="600" text-anchor="middle">5</text>
+<text x="548" y="244" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">Methods</text>
+<text x="763" y="220" font-size="28" fill="#0066cc" font-weight="600" text-anchor="middle">1,320</text>
+<text x="763" y="244" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">Decisions</text>
+<text x="226" y="221" font-size="22" fill="#656565" font-weight="400" text-anchor="middle">×</text>
+<text x="441" y="221" font-size="22" fill="#656565" font-weight="400" text-anchor="middle">×</text>
+<text x="656" y="221" font-size="22" fill="#656565" font-weight="400" text-anchor="middle">=</text>
+</g></svg>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="WorldState Check is an open-source deterministic postcondition verifier with replayable observations and a paired deployment and MuJoCo placement study.">
+<meta name="author" content="Sylvester Kaczmarek">
+<meta property="og:title" content="WorldState Check">
+<meta property="og:type" content="website">
+<meta property="og:description" content="Checking whether observed state supports an autonomous agent's completion claim.">
+<title>WorldState Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="static/css/main.css">
+<script defer src="static/js/main.js"></script>
+</head>
+<body>
+<a class="skip-link" href="#abstract">Skip to content</a>
+<header class="site-header"><nav class="nav" aria-label="Main navigation">
+<a class="brand" href="#top">WorldState Check</a>
+<button class="nav-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav-menu">☰</button>
+<ul id="nav-menu" class="nav-menu"><li><a href="#abstract">Abstract</a></li><li><a href="#overview">Overview</a></li><li><a href="#examples">Examples</a></li><li><a href="#usage">Usage</a></li><li><a href="#citing">Cite</a></li></ul>
+</nav></header>
+<main id="top">
+<section class="hero"><div class="wrap wide">
+<h1>WorldState Check</h1>
+<p class="authors"><a href="https://sylvesterkaczmarek.com/">Sylvester Kaczmarek</a></p>
+<p class="affiliation">Independent research &nbsp;·&nbsp; November 2026</p>
+<div class="pub-links">
+<a class="button primary" href="https://github.com/sylvesterkaczmarek/worldstate-check/blob/v0.3.0/research/paired_outcomes/README.md" target="_blank" rel="noopener">Study</a>
+<a class="button secondary" href="static/videos/overview.mp4" target="_blank" rel="noopener">Video</a>
+<a class="button secondary" href="https://github.com/sylvesterkaczmarek/worldstate-check" target="_blank" rel="noopener">Code</a>
+</div>
+</div></section>
+<section id="abstract" class="abstract" tabindex="-1"><div class="wrap narrow">
+<h2 class="center">Abstract</h2>
+<p>Autonomous agents can report completion even when the intended state has not been achieved or does not persist. WorldState Check evaluates declared postconditions against captured observations, providing deterministic verdicts and offline evidence replay. It supports per-source consistency, identity-bound sampled persistence, freshness constraints and explicit uncertainty. A paired pilot examines 66 constructed deployment and MuJoCo placement episodes across six families, four evidence views and five verification methods. On 44 held-out episodes with all available samples, the sampled-window checker reduced false acceptance from 10/12 to 2/12 deployment failures and from 8/10 to 0/10 placement failures compared with a single-snapshot baseline. Genuine-success acceptance fell from 10/10 to 6/10 in deployment and from 12/12 to 6/12 in placement, exceeding the pilot's five-percentage-point allowance. An equally informed hand-written temporal checker agreed with WorldState Check. The results demonstrate the importance and limitations of available observations; they do not establish superiority over an equivalent checker or real-world reliability.</p>
+</div></section>
+<section class="showcase surface" id="demonstration" aria-label="Demonstration video"><div class="wrap wide">
+<figure class="main-video"><video controls muted loop playsinline preload="metadata" poster="static/videos/overview.jpg" aria-label="Archived placement and deployment cases showing verified, not verified and uncertain outcomes"><source src="static/videos/overview.mp4" type="video/mp4">Your browser does not support video playback.</video></figure>
+<p class="caption center">Replay of archived MuJoCo object positions and deployment request logs. The placement scenes reconstruct the archived geometry, object centres and prescribed gripper motion with fixed object orientation. The privileged reference and the exposed verifier samples are shown separately. Time is slowed for inspection.</p>
+</div></section>
+<section id="overview" class="spacious"><div class="wrap wide">
+<h2>Overview</h2>
+<p>A placement can initially appear correct after release, then fail when the object is no longer held. A deployment can acknowledge a rollout while a previous worker continues serving requests. A verifier needs a precise postcondition and observations attributable to the intended subject.</p>
+<figure class="diagram"><div class="architecture-pair">
+<svg viewBox="0 0 400 354" role="img" aria-labelledby="direct-title direct-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="direct-title">Acknowledgement or snapshot verification</title><desc id="direct-desc">An agent receives an acknowledgement or a single initial reading. That evidence can fail to establish identity or persistence.</desc>
+<defs><marker id="direct-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<text x="200" y="25" class="svg-title">Single observation</text><text x="200" y="46" class="svg-sub">Acknowledgement or initial snapshot</text>
+<g fill="none" stroke="#9ca3af" stroke-width="2" marker-end="url(#direct-arr)"><path d="M200 104V143"/><path d="M200 184V229"/></g>
+<rect x="121" y="65" width="158" height="39" rx="6" fill="#707070"/><text x="200" y="90" class="svg-white">Agent action</text>
+<rect x="98" y="143" width="204" height="41" rx="6" fill="#0066cc"/><text x="200" y="168" class="svg-white">Reported completion</text>
+<rect x="72" y="229" width="256" height="50" rx="6" fill="#f5f5f5" stroke="#cfd4da"/><text x="200" y="250" class="svg-label">Initial reading satisfies predicate</text><text x="200" y="267" class="svg-sub">Later state remains unobserved</text>
+<circle cx="200" cy="123" r="5" fill="#ff6b35"/>
+<text x="200" y="328" class="svg-sub">A passing snapshot may conceal failure</text>
+</g></svg>
+<svg viewBox="0 0 400 354" role="img" aria-labelledby="window-title window-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="window-title">Observation-bound postcondition verification</title><desc id="window-desc">An evaluator captures attributable observations across a declared interval and evaluates the specification. It records a verified, not verified, or uncertain verdict.</desc>
+<defs><marker id="win-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#9ca3af"/></marker></defs>
+<g font-family="Inter,sans-serif" text-anchor="middle">
+<text x="200" y="25" class="svg-title">WorldState Check</text><text x="200" y="46" class="svg-sub">Postconditions and attributable evidence</text>
+<rect x="23" y="65" width="160" height="39" rx="6" fill="#707070"/><text x="103" y="89" class="svg-white">Task specification</text>
+<rect x="217" y="65" width="160" height="39" rx="6" fill="#707070"/><text x="297" y="89" class="svg-white">Observation source</text>
+<g fill="none" stroke="#9ca3af" stroke-width="2" marker-end="url(#win-arr)"><path d="M103 104V124H200V145"/><path d="M297 104V124H200V145"/><path d="M200 201V230"/><path d="M200 268V294"/></g>
+<rect x="63" y="145" width="274" height="56" rx="6" fill="#f0f6fc" stroke="#0066cc"/><text x="200" y="165" class="svg-blue">Deterministic evaluator</text><text x="200" y="184" class="svg-sub">Identity · Predicate · Time window</text>
+<rect x="44" y="230" width="312" height="38" rx="6" fill="#0066cc"/><text x="200" y="254" class="svg-white">Verified · Not verified · Uncertain</text>
+<rect x="81" y="294" width="238" height="36" rx="6" fill="#f0f6fc" stroke="#0066cc"/><text x="200" y="316" class="svg-blue">Report + optional offline replay</text>
+<text x="200" y="346" class="svg-sub">Trust in the observation source is required</text>
+</g></svg></div>
+<figcaption class="caption center">Conceptual comparison of a single observation and a declared observation-bound verification contract.</figcaption></figure>
+<p>WorldState Check evaluates file, JSON, telemetry, HTTP, TCP, command and sampled-window checks. Network and command execution require explicit opt-in. For required postconditions, any known failure produces <code>NOT_VERIFIED</code>; all required checks passing produces <code>VERIFIED</code>; otherwise the verdict is <code>UNCERTAIN</code>. Within an attempt, checks of the same resolved file or the same HTTP URL and sample share one acquisition. Retries acquire new observations. This prevents a health check and a version check from silently using two different responses to the same URL and sample. It does not provide a cross-source atomic snapshot.</p>
+<figure class="diagram observation-figure"><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable scientific diagram"><img src="static/figures/observation-window.svg" alt="Sampled window from zero to one second. Samples at zero, one half and one second can all pass even when an unobserved failure occurs between samples."></div><figcaption class="caption center">A sampled pass is limited to the observed points. A failed canary at logical request time 0.3 is invisible to the samples at 0, 0.5 and 1 in the held-out deployment pilot.</figcaption></figure>
+<div class="two-column"><div><h3>Verification contract</h3><ul><li>Explicit task postconditions and required checks</li><li>Source identity and freshness requirements</li><li>Distinct sample identifiers and maximum time gaps</li><li>Optional pre-action state for a required transition</li></ul></div><div><h3>Evidence and replay</h3><ul><li>Shared acquisitions within a source and attempt</li><li>Machine-readable verdicts and reason codes</li><li>First violating sample in a failed window</li><li>Optional recorded inputs for offline reevaluation</li></ul></div></div>
+</div></section>
+<section class="spacious surface"><div class="wrap wide">
+<h2>When to Use WorldState Check</h2>
+<div class="two-column">
+<div><h3>Robotics and physical AI</h3><p>Check sampled placement, stability or telemetry against explicit tolerances after an autonomous action.</p></div>
+<div><h3>Agent evaluation</h3><p>Evaluate task outcomes against evaluator-owned evidence instead of relying on the agent's reported success.</p></div>
+<div><h3>Software deployment</h3><p>Bind health and version checks to the same acquisition, and verify the requested worker over a declared interval.</p></div>
+<div><h3>Reproducible verification</h3><p>Preserve observations and reevaluate decisions without contacting the original systems. Integrate through the CLI, Python API or optional Inspect AI scorer.</p></div>
+</div>
+<h2 class="section-subtitle">When Not to Use WorldState Check</h2>
+<p>The verifier does not establish sensor accuracy, source authenticity, safe intent, continuous-time behaviour or an atomic snapshot across different sources. A sampled check can miss events between observations. Missing, duplicated or misattributed evidence can prevent verification even when the underlying task succeeded. A known required violation still takes precedence over incomplete evidence. Report and recording checksums detect differences relative to a trusted copy; they are not signatures.</p>
+</div></section>
+<section id="results" class="spacious"><div class="wrap wide">
+<h2>Experimental Results</h2>
+<h3>Paired outcomes pilot</h3>
+<p>The frozen protocol defines 66 episodes, 22 development and 44 held-out, across deployment and placement domains. Each domain has one development family and two held-out families. </p>
+<p>The study compares five methods under four cumulative evidence views: acknowledgement, initial reading, identity-bound initial reading and identity-bound time series. The methods are acknowledgement-only, a 0.2-compatible initial snapshot, a hand-written latest eligible sample rule, a hand-written temporal checker and WorldState Check.</p>
+<p>The reference label requires the correct worker and canary on every logged request, or the selected body within the target position tolerance throughout the recorded post-release trajectory with final tray contact. A requested transition additionally requires that the target was not already satisfied before the action. Ground truth is computed separately from the visible evidence. The evaluated methods receive only their permitted observations. All episodes acknowledge the action, so acknowledgement-only is a deliberately weak control. The scenario names, reference logs and ground-truth labels are withheld from evaluated methods.</p>
+<figure class="diagram observation-figure"><div class="figure-scroll" tabindex="0" role="region" aria-label="Scrollable scientific diagram"><img src="static/figures/study-design.svg" alt="Deployment families square, double and increment; placement families cube, cylinder and sphere. Eleven cases per family, 66 episodes, 4 views, 5 methods, 1320 paired decisions."></div><figcaption class="caption center">Constructed paired study design. Methods are compared on the same episodes and permitted evidence.</figcaption></figure>
+<h3 class="results-subheading">Held-out outcomes with all available samples</h3>
+<div class="two-column figures">
+<figure><img src="static/figures/deployment-results.svg" alt="Deployment: snapshot accepts ten of twelve failures and all ten successes; WorldState Check accepts two failures and six successes, leaving six failures and four successes uncertain."><figcaption class="caption center">Held-out deployment outcomes (22 episodes)</figcaption></figure>
+<figure><img src="static/figures/placement-results.svg" alt="Placement: snapshot accepts eight of ten failures and all twelve successes; WorldState Check accepts zero failures and six successes, leaving four failures and six successes uncertain."><figcaption class="caption center">Held-out simulated placement outcomes (22 episodes)</figcaption></figure>
+</div>
+<p class="caption">Each bar represents the full class denominator; its segments show verdict proportions labelled with episode counts, separately for reference failures and successes. Acceptance of a reference failure is a false verification. Uncertain cases are retained in the denominator.</p>
+<div class="table-scroll" role="region" tabindex="0" aria-label="Held-out method comparison and decisive coverage"><table><caption>All-available-samples view, held-out families</caption><thead><tr><th scope="col">Domain / method</th><th scope="col">Failures accepted</th><th scope="col">Successes accepted</th><th scope="col">Uncertain failures</th><th scope="col">Uncertain successes</th><th scope="col">Decisive coverage</th></tr></thead><tbody id="results-rows">
+<tr><th scope="row">Deployment · Acknowledgement only</th><td>12/12</td><td>10/10</td><td>0/12</td><td>0/10</td><td>22/22</td></tr>
+<tr><th scope="row">Deployment · Snapshot (0.2-compatible)</th><td>10/12</td><td>10/10</td><td>0/12</td><td>0/10</td><td>22/22</td></tr>
+<tr><th scope="row">Deployment · Hand-written latest eligible</th><td>6/12</td><td>10/10</td><td>2/12</td><td>0/10</td><td>20/22</td></tr>
+<tr><th scope="row">Deployment · Hand-written temporal</th><td>2/12</td><td>6/10</td><td>6/12</td><td>4/10</td><td>12/22</td></tr>
+<tr><th scope="row">Deployment · WorldState Check</th><td>2/12</td><td>6/10</td><td>6/12</td><td>4/10</td><td>12/22</td></tr>
+<tr><th scope="row">Placement · Acknowledgement only</th><td>10/10</td><td>12/12</td><td>0/10</td><td>0/12</td><td>22/22</td></tr>
+<tr><th scope="row">Placement · Snapshot (0.2-compatible)</th><td>8/10</td><td>12/12</td><td>0/10</td><td>0/12</td><td>22/22</td></tr>
+<tr><th scope="row">Placement · Hand-written latest eligible</th><td>2/10</td><td>12/12</td><td>2/10</td><td>0/12</td><td>20/22</td></tr>
+<tr><th scope="row">Placement · Hand-written temporal</th><td>0/10</td><td>6/12</td><td>4/10</td><td>6/12</td><td>12/22</td></tr>
+<tr><th scope="row">Placement · WorldState Check</th><td>0/10</td><td>6/12</td><td>4/10</td><td>6/12</td><td>12/22</td></tr>
+</tbody></table></div>
+<p>WorldState Check and the equally informed hand-written temporal checker agree on every episode and view. The all-available-samples evaluation yields decisive verdicts on 12/22 episodes (54.5%) in each held-out domain; the remaining ten per domain are uncertain. Both deployment false verifications arise from canary failures between samples. Missing and duplicate observations also reduce genuine-success acceptance.</p>
+<p>Compared with the snapshot baseline, the loss of true acceptance is 40 percentage points for deployments and 50 for placement, exceeding the protocol's five-point allowance. The false-verification reductions are 66.7 and 80 percentage points respectively, but the loss of genuine-success acceptance means the joint protocol target is not met. Only two held-out families per domain are available; family-clustered intervals are descriptive and these constructed counts do not estimate real-world prevalence.</p>
+<p class="resource-links"><a href="static/data/paired_outcomes/results.json">Per-episode decisions and aggregate results</a> &nbsp;·&nbsp; <a href="static/data/paired_outcomes/episodes.json">Recorded episodes</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/worldstate-check/blob/v0.3.0/research/paired_outcomes/protocol.md">Frozen protocol</a> &nbsp;·&nbsp; <a href="static/data/paired_outcomes/manifest.json">Archive checksums</a> &nbsp;·&nbsp; <a href="static/data/paired_outcomes/timings.json">Archived scoring timings</a></p>
+<p class="caption">Archived scoring timings are host-specific. The snapshot and WorldState Check parse local evidence files; the hand-written baselines receive the same exposed view already in memory. Source collection is excluded.</p>
+</div></section>
+<section id="examples" class="spacious surface"><div class="wrap wide">
+<h2 class="gallery-heading">Simulated Placement Examples</h2>
+<div class="gallery">
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/stable.jpg" aria-label="Held-out cylinder successfully supported by the target tray"><source src="static/videos/stable.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Successful Placement</h3><p>The held-out cylinder remains inside the target region after release and ends in contact with the tray in the reference trajectory. All three attributable samples pass. The verdict is VERIFIED.</p></div></article>
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/slip.jpg" aria-label="Recorded cube falls after the simulated gripper releases it"><source src="static/videos/slip.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Placement Failure After Release</h3><p>The development cube begins in the target region, but the tray is displaced. The first exposed violation is sample 100 at 0.5 s. The verdict is NOT_VERIFIED.</p></div></article>
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/missing.jpg" aria-label="Held-out sphere remains placed but independent observations are missing"><source src="static/videos/missing.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Missing Observations</h3><p>The held-out sphere remains supported in the reference trajectory. Only the initial reading is exposed to the verifier; the verdict is UNCERTAIN.</p></div></article>
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/duplicate.jpg" aria-label="Repeated sample identifiers prevent a verified cylinder placement"><source src="static/videos/duplicate.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Duplicate Observations</h3><p>The held-out cylinder succeeds, but three copies of sample 0 do not establish persistence. The verdict is UNCERTAIN.</p></div></article>
+</div>
+<h2 class="gallery-heading section-subtitle">Deployment Examples</h2>
+<div class="gallery">
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/identity.jpg" aria-label="Held-out deployment switches to the previous worker after an initial correct response"><source src="static/videos/identity.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Incorrect Worker Identity</h3><p>The doubling service initially serves the current worker, then the previous worker. Correct numerical replies from the wrong identity are insufficient. The verdict is UNCERTAIN.</p></div></article>
+<article class="video-card"><video muted loop playsinline controls preload="metadata" poster="static/videos/transient.jpg" aria-label="Held-out deployment has a failure between the scheduled observation times"><source src="static/videos/transient.mp4" type="video/mp4">Your browser does not support video playback.</video><div class="video-info"><h3>Failure Between Samples</h3><p>A canary failure at logical request time 0.3 is absent from the three exposed samples. The verifier returns VERIFIED despite the failed reference outcome.</p></div></article>
+</div>
+<p class="caption">Each video uses the archived episode and recorded all-available-samples verdict. Reference trajectories or request logs are displayed separately from the observations actually available to the checker. Placement geometry and prescribed gripper motion are reconstructed schematically; orientation is not recorded in the archive.</p>
+</div></section>
+<section id="usage" class="spacious"><div class="wrap wide">
+<h2>Basic Usage</h2>
+<p>Install version 0.3.0 in a fresh Python 3.10+ environment and replay the bundled simulated placement failure. No simulator or model account is needed.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy installation commands">Copy</button><pre tabindex="0" aria-label="Installation commands"><code>python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install worldstate-check==0.3.0
+worldstate-check replay --example placement</code></pre></div>
+<p>Expected verdict: <code>NOT_VERIFIED</code> (exit code 1). The report identifies sample 100 at 0.5 s as the first violation. This non-zero exit is the intended demonstration result.</p>
+<p class="resource-links"><a href="static/data/placement-replay.json" download>Bundled observation recording</a> &nbsp;·&nbsp; <a href="static/data/placement-report.json">Replay report</a></p>
+<h3>Declare an observation window</h3>
+<p>The example checks distinct observations attributable to the current subject, from 0 to 1 second, with gaps no greater than 0.5 seconds. Each must satisfy the declared predicate.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy example specification">Copy</button><pre tabindex="0" aria-label="Window specification"><code>version: 1
+task: verify-outcome
+checks:
+  - id: stable
+    type: window
+    path: reading.json
+    series: samples
+    timestamp_field: t
+    sample_id_field: id
+    start: 0
+    end: 1
+    max_gap_seconds: 0.5
+    match:
+      subject: current
+    field: good
+    operator: eq
+    value: true</code></pre></div>
+<p>Save the supplied specification as <code>spec.json</code> and one reading as <code>reading.json</code> in the same directory, then run <code>worldstate-check verify spec.json</code>. The passing, failing and incomplete examples return VERIFIED (exit 0), NOT_VERIFIED (exit 1) and UNCERTAIN (exit 2), respectively.</p>
+<p class="resource-links"><a href="static/data/placement/spec.json" download>spec.json</a> &nbsp;·&nbsp; <a href="static/data/placement/placed/reading.json" download>Passing reading</a> &nbsp;·&nbsp; <a href="static/data/placement/slipped/reading.json" download>Failing reading</a> &nbsp;·&nbsp; <a href="static/data/placement/incomplete/reading.json" download>Incomplete reading</a> &nbsp;·&nbsp; <a href="static/data/placement-examples.zip" download>All runnable examples (ZIP)</a></p>
+<h3>Advanced Setup</h3>
+<p>Recompute the archived study decisions and check all frozen artifact hashes without downloading models or running MuJoCo. Fresh simulator acquisitions are a separate reproduction step documented in the study.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy reproduction commands">Copy</button><pre tabindex="0" aria-label="Reproduction commands"><code>git clone https://github.com/sylvesterkaczmarek/worldstate-check.git
+cd worldstate-check
+git checkout v0.3.0
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+python research/paired_outcomes/analyze.py --out results.local.json
+python research/paired_outcomes/verify_archive.py results.local.json</code></pre></div>
+<p><a href="https://github.com/sylvesterkaczmarek/worldstate-check/blob/v0.3.0/docs/specification.md">Specification reference</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/worldstate-check/blob/v0.3.0/docs/python-api.md">Python API</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/worldstate-check/blob/v0.3.0/docs/observation-replay.md">Replay and Inspect AI integration</a></p>
+</div></section>
+<section class="spacious surface"><div class="wrap wide">
+<h2>Scope and Reproducibility</h2>
+<p>WorldState Check is an independent MIT-licensed reference implementation. The archived pilot includes the protocol, collector, oracle, analysis, data, decisions and timings. The archived simulator is MuJoCo 3.17.0 and steps every 5 ms; exposed placement samples are scheduled at 0, 0.5 and 1 s. Deployment times are logical request ticks. Further evaluation requires independently authored cases, more independent families and external replication. The core verifier does not call a language model. Network and command checks are opt-in.</p>
+<p><a href="https://github.com/sylvesterkaczmarek/worldstate-check/blob/v0.3.0/docs/assurance-model.md">Assurance model</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/worldstate-check/blob/v0.3.0/docs/security.md">Security boundaries</a> &nbsp;·&nbsp; <a href="https://github.com/sylvesterkaczmarek/worldstate-check/releases/tag/v0.3.0">Versioned release</a> &nbsp;·&nbsp; <a href="static/data/LICENSE.txt">MIT License</a></p>
+<p class="caption">Source snapshot <a href="https://github.com/sylvesterkaczmarek/worldstate-check/commit/4bc8597dfb4752725fde8ac5d98ecca268c81a87"><code>4bc8597</code></a> &nbsp;·&nbsp; Research release <a href="https://github.com/sylvesterkaczmarek/worldstate-check/tree/v0.3.0">0.3.0</a> (study files identical to the release tag)</p>
+</div></section>
+<section id="citing" class="spacious"><div class="wrap wide">
+<h2>Citing WorldState Check</h2>
+<p>If you use WorldState Check or its paired outcomes pilot in your research, please cite the archived software release.</p>
+<div class="code"><button type="button" class="copy" aria-label="Copy BibTeX citation">Copy</button><pre tabindex="0" aria-label="BibTeX citation"><code>@software{Kaczmarek_2026_WorldState_Check,
+  author    = {Kaczmarek, Sylvester},
+  title     = {WorldState Check},
+  version   = {0.3.0},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24410083},
+  url       = {https://doi.org/10.5281/zenodo.24410083}
+}</code></pre></div>
+<p><a href="https://doi.org/10.5281/zenodo.24410083">Zenodo archive</a> &nbsp;·&nbsp; <a href="static/data/CITATION.cff">Citation metadata</a></p>
+</div></section>
+</main><footer><p>WorldState Check &nbsp;·&nbsp; Sylvester Kaczmarek</p><p><a href="https://github.com/sylvesterkaczmarek/worldstate-check">GitHub</a> &nbsp;·&nbsp; <a href="https://sylvesterkaczmarek.com/">Website</a></p></footer>
+</body></html>

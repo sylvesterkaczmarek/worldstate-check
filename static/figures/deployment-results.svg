@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 352" role="img">
+<title>Deployment verification outcomes</title>
+<desc>{&#x27;snapshot&#x27;: {&#x27;false&#x27;: {&#x27;NOT_VERIFIED&#x27;: 2, &#x27;UNCERTAIN&#x27;: 0, &#x27;VERIFIED&#x27;: 10}, &#x27;true&#x27;: {&#x27;NOT_VERIFIED&#x27;: 0, &#x27;UNCERTAIN&#x27;: 0, &#x27;VERIFIED&#x27;: 10}}, &#x27;worldstate&#x27;: {&#x27;false&#x27;: {&#x27;NOT_VERIFIED&#x27;: 4, &#x27;UNCERTAIN&#x27;: 6, &#x27;VERIFIED&#x27;: 2}, &#x27;true&#x27;: {&#x27;NOT_VERIFIED&#x27;: 0, &#x27;UNCERTAIN&#x27;: 4, &#x27;VERIFIED&#x27;: 6}}}</desc>
+<rect width="580" height="352" fill="white"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="290" y="25" font-size="18" fill="#1a1a1a" font-weight="600" text-anchor="middle">Deployment verification outcomes</text>
+<text x="18" y="62" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">Reference failures (n = 12)</text>
+<text x="18" y="91" font-size="14" fill="#656565" font-weight="400" text-anchor="start">Snapshot</text>
+<rect x="174" y="73" width="316.6666666666667" height="26" rx="0" fill="#0066cc"/>
+<text x="332.33333333333337" y="91" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">10</text>
+<rect x="490.6666666666667" y="73" width="63.333333333333336" height="26" rx="0" fill="#b64c1a"/>
+<text x="522.3333333333334" y="91" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">2</text>
+<text x="18" y="128" font-size="14" fill="#656565" font-weight="400" text-anchor="start">WorldState</text>
+<rect x="174" y="110" width="63.333333333333336" height="26" rx="0" fill="#0066cc"/>
+<text x="205.66666666666666" y="128" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">2</text>
+<rect x="237.33333333333334" y="110" width="126.66666666666667" height="26" rx="0" fill="#b64c1a"/>
+<text x="300.6666666666667" y="128" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">4</text>
+<rect x="364.0" y="110" width="190.0" height="26" rx="0" fill="#e3e7eb"/>
+<text x="459.0" y="128" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">6</text>
+<text x="18" y="179" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">Reference successes (n = 10)</text>
+<text x="18" y="208" font-size="14" fill="#656565" font-weight="400" text-anchor="start">Snapshot</text>
+<rect x="174" y="190" width="380.0" height="26" rx="0" fill="#0066cc"/>
+<text x="364.0" y="208" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">10</text>
+<text x="18" y="245" font-size="14" fill="#656565" font-weight="400" text-anchor="start">WorldState</text>
+<rect x="174" y="227" width="228.0" height="26" rx="0" fill="#0066cc"/>
+<text x="288.0" y="245" font-size="14" fill="#ffffff" font-weight="600" text-anchor="middle">6</text>
+<rect x="402.0" y="227" width="152.0" height="26" rx="0" fill="#e3e7eb"/>
+<text x="478.0" y="245" font-size="14" fill="#1a1a1a" font-weight="600" text-anchor="middle">4</text>
+<rect x="18" y="302" width="14" height="14" rx="2" fill="#0066cc"/>
+<text x="39" y="314" font-size="14" fill="#656565" font-weight="400" text-anchor="start">Verified</text>
+<rect x="196" y="302" width="14" height="14" rx="2" fill="#b64c1a"/>
+<text x="217" y="314" font-size="14" fill="#656565" font-weight="400" text-anchor="start">Not verified</text>
+<rect x="379" y="302" width="14" height="14" rx="2" fill="#e3e7eb"/>
+<text x="400" y="314" font-size="14" fill="#656565" font-weight="400" text-anchor="start">Uncertain</text>
+<text x="290" y="340" font-size="13" fill="#656565" font-weight="400" text-anchor="middle">Held-out families · all available samples</text>
+</g></svg>

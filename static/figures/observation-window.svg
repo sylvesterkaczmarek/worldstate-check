@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 270" role="img">
+<title>A failure between scheduled observations</title>
+<desc>The privileged request log contains a failed canary at logical tick 3; all three exposed samples pass.</desc>
+<rect width="880" height="270" fill="white"/>
+<g font-family="Inter, Arial, sans-serif">
+<text x="440" y="25" font-size="20" fill="#1a1a1a" font-weight="600" text-anchor="middle">A failure between scheduled observations</text>
+<text x="25" y="79" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">Privileged request log</text>
+<text x="25" y="145" font-size="15" fill="#1a1a1a" font-weight="600" text-anchor="start">Exposed observations</text>
+<line x1="230" y1="75" x2="842" y2="75" stroke="#b0b9c3" stroke-width="2"/>
+<line x1="230" y1="141" x2="842" y2="141" stroke="#b0b9c3" stroke-width="2"/>
+<circle cx="230.0" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="291.2" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="352.4" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="413.6" cy="75" r="7" fill="#b64c1a"/>
+<line x1="413.6" y1="56" x2="413.6" y2="43" stroke="#b64c1a" stroke-width="1.5"/>
+<text x="413.6" y="38" font-size="13" fill="#b64c1a" font-weight="600" text-anchor="middle">Canary failure</text>
+<circle cx="474.8" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="536.0" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="597.2" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="658.4" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="719.6" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="780.8" cy="75" r="7" fill="#a8bfd5"/>
+<circle cx="842.0" cy="75" r="7" fill="#a8bfd5"/>
+<line x1="230.0" y1="85" x2="230.0" y2="131" stroke="#a2b6ca" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="230.0" cy="141" r="10" fill="#0066cc"/>
+<text x="230.0" y="167" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">0</text>
+<line x1="536.0" y1="85" x2="536.0" y2="131" stroke="#a2b6ca" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="536.0" cy="141" r="10" fill="#0066cc"/>
+<text x="536.0" y="167" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">0.5</text>
+<line x1="842.0" y1="85" x2="842.0" y2="131" stroke="#a2b6ca" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="842.0" cy="141" r="10" fill="#0066cc"/>
+<text x="842.0" y="167" font-size="14" fill="#656565" font-weight="400" text-anchor="middle">1</text>
+<text x="25" y="166" font-size="13" fill="#656565" font-weight="400" text-anchor="start">All three samples pass</text>
+<rect x="25" y="194" width="817" height="42" rx="6" fill="#f8f9fa"/>
+<text x="41" y="220" font-size="15" fill="#b64c1a" font-weight="600" text-anchor="start">Reference outcome: failed</text>
+<text x="822" y="220" font-size="15" fill="#0066cc" font-weight="600" text-anchor="end">Sampled verdict: VERIFIED</text>
+<text x="842" y="256" font-size="12" fill="#656565" font-weight="400" text-anchor="end">Logical request time (deployment pilot)</text>
+</g></svg>
